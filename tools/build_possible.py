@@ -195,21 +195,31 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="__URL__og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
+<script type="application/ld+json">
+__FAQ_JSON__
+</script>
 <style>
 :root{font-family:Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif;color:#16202e;background:#f5f7fa}
 *{box-sizing:border-box}body{margin:0}
 .wrap{max-width:1080px;margin:0 auto;padding:30px 18px 60px}
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:28px;box-shadow:0 8px 30px rgba(16,24,40,.05)}
 h1{margin:0 0 12px;font-size:31px;letter-spacing:-.02em}
+h2{margin:34px 0 12px;font-size:21px;letter-spacing:-.02em}
+p,li{line-height:1.78}
 .muted{color:#64748b;line-height:1.78}
 .hero{display:block;width:100%;max-width:960px;margin:0 auto 22px;border-radius:16px;border:1px solid #e2e8f0}
-.table{width:100%;border-collapse:collapse;margin-top:22px}
+.summary{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px 22px;margin-top:20px}
+.summary ul{margin:0;padding-left:18px}
+.table{width:100%;border-collapse:collapse;margin-top:14px}
 .table th,.table td{border-bottom:1px solid #e8edf3;padding:13px;text-align:left;vertical-align:top}
 .table th{width:140px;background:#fafbfd;color:#516173}
-.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
 .btn{display:inline-block;padding:13px 20px;border-radius:10px;border:1px solid #16202e;background:#fff;color:#16202e;text-decoration:none;font-weight:700}
 .btn.primary{background:#16202e;color:#fff}
 .back{display:inline-block;margin-bottom:18px;color:#53677e;text-decoration:none}
+.faq dt{font-weight:700;margin-top:16px}
+.faq dd{margin:6px 0 0;color:#3f4c5e;line-height:1.78}
+.notice{margin-top:30px;padding-top:18px;border-top:1px solid #e8edf3;color:#64748b;font-size:14px;line-height:1.7}
 @media (max-width:640px){h1{font-size:25px}.card{padding:20px}.table th{width:105px}}
 </style>
 </head>
@@ -219,13 +229,59 @@ h1{margin:0 0 12px;font-size:31px;letter-spacing:-.02em}
 <section class="card">
 <img class="hero" src="thumbnail.png" alt="__NAME__ 전자어음할인 안내 대표 이미지">
 <h1>__NAME__ 전자어음할인 안내</h1>
-<p class="muted">__INTRO__</p>
+<p>__INTRO__</p>
+<div class="summary">
+<ul>
+<li><strong>할인 가능 여부</strong>: 전화 상담으로 즉시 확인 (__PHONE__, 평일 09:00~18:00)</li>
+<li><strong>신용조회</strong>: 없음. 신청 회사의 신용등급에 영향이 없습니다</li>
+<li><strong>비용</strong>: 할인이자 외 추가 수수료 없음</li>
+<li><strong>입금</strong>: 서류·배서 확인 후 당일 1시간 이내</li>
+<li><strong>방문</strong>: 서울 명동 사무소 방문 및 전국 출장 가능</li>
+</ul>
+</div>
+<h2>실수령액 예시</h2>
+<p>할인료는 <strong>어음 금액 × 월 할인율 × 잔여일수 ÷ 30</strong>으로 계산합니다. 아래는 월 0.8%를 가정한 예시이며, 실제 금리는 발행회사 등급과 시황에 따라 달라집니다.</p>
+<table class="table">
+<tr><th>어음 금액</th><th>잔여 기간</th><th>할인료 예시</th><th>실수령액 예시</th></tr>
+<tr><td>3,000만 원</td><td>60일</td><td>480,000원</td><td>29,520,000원</td></tr>
+<tr><td>5,000만 원</td><td>60일</td><td>800,000원</td><td>49,200,000원</td></tr>
+<tr><td>1억 원</td><td>60일</td><td>1,600,000원</td><td>98,400,000원</td></tr>
+</table>
+<p><a href="/calculator/">전자어음할인 수수료 계산기</a>에서 금액과 만기를 넣어 직접 계산해 보실 수 있습니다.</p>
+<h2>진행 절차</h2>
+<ol>
+<li><strong>전화 상담</strong> — 발행사명, 어음 금액, 지급기일을 알려 주세요.</li>
+<li><strong>할인율·실수령액 확인</strong> — 조건을 확인하고 진행 여부를 결정합니다.</li>
+<li><strong>서류 제출과 배서</strong> — 사업자등록증, 세금계산서, 통장 사본을 제출하고 전자어음을 배서합니다.</li>
+<li><strong>입금</strong> — 확인 즉시 지정 계좌로 입금합니다.</li>
+</ol>
+<h2>신청 전 확인사항</h2>
+<ul>
+<li>무담보 배서, 배서양도 금지 어음은 할인할 수 없습니다. 어음을 받으실 때 확인하세요.</li>
+<li>신청 회사 계좌에 압류가 있으면 진행이 어렵습니다.</li>
+<li>할인율은 신청 회사가 아니라 발행회사인 __SHORT__의 등급을 중심으로 정해집니다.</li>
+<li>세금 체납이나 기업회생 중이어도 계좌 압류만 없으면 신청할 수 있습니다.</li>
+</ul>
+<h2>__NAME__ 기업 정보</h2>
 <table class="table">__ROWS__</table>
+<h2>자주 묻는 질문</h2>
+<dl class="faq">
+<dt>Q. __NAME__ 전자어음은 할인 가능한가요?</dt>
+<dd>발행회사 등급과 시황에 따라 달라지므로, 어음 금액과 지급기일을 알려 주시면 할인 가능 여부와 실수령액을 바로 안내해 드립니다.</dd>
+<dt>Q. __NAME__ 어음 할인율은 얼마인가요?</dt>
+<dd>발행회사 신용등급과 잔여 기간에 따라 정해집니다. 할인이자 외 추가 수수료는 없습니다.</dd>
+<dt>Q. 신청부터 입금까지 얼마나 걸리나요?</dt>
+<dd>서류와 배서가 확인되면 당일 1시간 이내 입금됩니다.</dd>
+<dt>Q. 신용조회를 하나요?</dt>
+<dd>하지 않습니다. 신청 회사의 신용등급에 영향이 없습니다.</dd>
+</dl>
+<p>전자어음할인의 개념과 절차가 처음이시라면 <a href="/bill-discount/">전자어음할인 총정리</a>를 먼저 읽어 보세요. 다른 발행사는 <a href="../index.html">할인 가능 기업 목록</a>에서 찾으실 수 있습니다.</p>
 <nav class="links" aria-label="바로가기">
 <a class="btn" href="/bill-discount/">어음할인 총정리</a>
 <a class="btn" href="/calculator/">할인 수수료 계산기</a>
-<a class="btn primary" href="tel:__PHONE__">상담하기</a>
+<a class="btn primary" href="tel:__PHONE__">__PHONE__ 상담하기</a>
 </nav>
+<p class="notice">태성투자대부는 서울특별시 중구청에 정식 등록된 대부업체입니다(등록번호 2019-서울중구-0048). 이 페이지는 __NAME__의 공식 페이지가 아니며, __SHORT__ 발행 어음의 할인 상담을 안내하는 페이지입니다. 실제 할인율과 조건은 발행회사 신용도 및 금융시장 상황에 따라 달라질 수 있습니다.<br>작성·검수: 태성투자대부 대표 신현수 · 업데이트: __DATE__</p>
 </section>
 </main>
 </body>
@@ -233,25 +289,77 @@ h1{margin:0 0 12px;font-size:31px;letter-spacing:-.02em}
 """
 
 
+def _short_name(name: str) -> str:
+    s = re.sub(r"^\((주|유|의|재|학|자)\)", "", name)
+    s = re.sub(r"\((주|유|의|재|학|자)\)$", "", s)
+    return s.strip() or name
+
+
+def _josa(word: str, with_batchim: str, without_batchim: str) -> str:
+    ch = word[-1:] 
+    if ch and "가" <= ch <= "힣":
+        return with_batchim if (ord(ch) - 0xAC00) % 28 else without_batchim
+    return with_batchim
+
+
 def render_page(c: dict) -> str:
     name = c["기업명"]
+    short = _short_name(name)
     addr = c["주소"]
-    sido = addr.split(" ", 1)[0] if addr else ""
+    parts = addr.split(" ") if addr else []
+    sido = parts[0] if parts else ""
+    sigungu = parts[1] if len(parts) > 1 else ""
     upjong = c["업종"]
+    gubun = c["기업구분"]
 
+    where = " ".join(x for x in [sido, sigungu] if x)
+    bits = []
+    if where:
+        bits.append(f"{where}에 소재하며")
+    if gubun:
+        bits.append(f"기업구분은 {gubun}이고")
+    if upjong:
+        bits.append(f"업종은 {upjong}입니다")
     detail = ""
-    if sido and upjong:
-        detail = f" {sido}에 소재하며, 업종은 {upjong}입니다."
-    elif sido:
-        detail = f" {sido}에 소재합니다."
-    elif upjong:
-        detail = f" 업종은 {upjong}입니다."
+    if bits:
+        detail = " " + ", ".join(bits)
+        if not detail.endswith("입니다"):
+            detail += "입니다"
+        detail += "."
+
+    if any(k in upjong or k in name for k in ["건설", "토건", "건축"]):
+        daegum = "공사·납품 대금으로 받은 어음"
+    elif any(k in upjong or k in name for k in ["병원", "의료"]):
+        daegum = "납품·용역 대금으로 받은 어음"
+    else:
+        daegum = "납품 대금으로 받은 어음"
+
     intro = (
-        f"전자어음을 발행하는 {name}의 간략한 기업정보를 제공하는 페이지입니다.{detail} "
-        "전자어음의 할인 가능 여부와 할인율 등의 조건은 발행사 및 금융시장의 현황에 따라 변동이 있습니다. "
-        "어음할인 관련 자세한 상담이 필요하신 경우 전화 문의바랍니다."
+        f"{short}{_josa(short, '이', '가')} 발행한 전자어음을 보유하고 계신가요?{detail} "
+        f"{daegum}의 만기 전 현금화가 필요하시면 어음 금액과 지급기일만 알려 주세요. "
+        "발행사 신용도와 시황을 확인해 할인 가능 여부와 실수령액을 안내해 드립니다. "
+        "서류와 배서가 확인되면 당일 1시간 이내 입금이 가능합니다."
     )
-    title = f"{name} 전자어음할인 안내 | 태성"
+    title = f"{name} 전자어음할인 | 할인 가능 여부·수수료·당일 입금 - 태성투자대부"
+    desc = (
+        f"{name} 발행 전자어음의 할인 가능 여부와 할인료 계산 방법, 필요 서류, 당일 입금 절차를 안내합니다. "
+        f"신용조회 없이, 이자 외 수수료 없이 상담 가능합니다. {PHONE}"
+    )
+    faq = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": f"{name} 전자어음은 할인 가능한가요?",
+             "acceptedAnswer": {"@type": "Answer", "text": "발행회사 등급과 시황에 따라 달라지므로, 어음 금액과 지급기일을 알려 주시면 할인 가능 여부와 실수령액을 바로 안내해 드립니다."}},
+            {"@type": "Question", "name": f"{name} 어음 할인율은 얼마인가요?",
+             "acceptedAnswer": {"@type": "Answer", "text": "발행회사 신용등급과 잔여 기간에 따라 정해집니다. 할인이자 외 추가 수수료는 없습니다."}},
+            {"@type": "Question", "name": "신청부터 입금까지 얼마나 걸리나요?",
+             "acceptedAnswer": {"@type": "Answer", "text": "서류와 배서가 확인되면 당일 1시간 이내 입금됩니다."}},
+            {"@type": "Question", "name": "신용조회를 하나요?",
+             "acceptedAnswer": {"@type": "Answer", "text": "하지 않습니다. 신청 회사의 신용등급에 영향이 없습니다."}},
+        ],
+    }
+    today = dt.date.today()
     rows = "".join(
         f"<tr><th>{label}</th><td>{escape(c[key] or EMPTY)}</td></tr>"
         for label, key in [("기업명", "기업명"), ("대표자", "대표자"), ("기업구분", "기업구분"),
@@ -260,16 +368,18 @@ def render_page(c: dict) -> str:
     html = TEMPLATE
     for token, value in {
         "__TITLE__": escape(title, quote=True),
-        "__DESC__": escape(intro, quote=True),
+        "__DESC__": escape(desc, quote=True),
         "__URL__": escape(c["url"], quote=True),
         "__NAME__": escape(name),
+        "__SHORT__": escape(short),
         "__INTRO__": escape(intro),
         "__ROWS__": rows,
         "__PHONE__": PHONE,
+        "__DATE__": f"{today.year}년 {today.month}월 {today.day}일",
+        "__FAQ_JSON__": json.dumps(faq, ensure_ascii=False),
     }.items():
         html = html.replace(token, value)
     return html
-
 
 # ---------------------------------------------------------------- 썸네일(신규 업체용)
 # 기존 썸네일(1200x675, 흰 카드 + 남색 머리띠 + 큰 상호)에 맞춰 만든 디자인.
