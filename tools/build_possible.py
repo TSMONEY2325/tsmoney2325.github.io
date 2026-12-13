@@ -275,7 +275,7 @@ p,li{line-height:1.78}
 <dt>Q. 신용조회를 하나요?</dt>
 <dd>하지 않습니다. 신청 회사의 신용등급에 영향이 없습니다.</dd>
 </dl>
-<p>전자어음할인의 개념과 절차가 처음이시라면 <a href="/bill-discount/">전자어음할인 총정리</a>를 먼저 읽어 보세요. 다른 발행사는 <a href="../index.html">할인 가능 기업 목록</a>에서 찾으실 수 있습니다.</p>
+<p><a href="/">전자어음할인</a> 상담은 태성투자대부에서 진행합니다. 개념과 절차가 처음이시라면 <a href="/bill-discount/">전자어음할인 총정리</a>를 먼저 읽어 보세요. 다른 발행사는 <a href="../index.html">할인 가능 기업 목록</a>에서 찾으실 수 있습니다.</p>
 <nav class="links" aria-label="바로가기">
 <a class="btn" href="/bill-discount/">어음할인 총정리</a>
 <a class="btn" href="/calculator/">할인 수수료 계산기</a>
