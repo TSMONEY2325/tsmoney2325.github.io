@@ -135,6 +135,17 @@ nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.25)}
 .info-box{max-width:700px;margin:18px auto 0;background:var(--w);border-radius:14px;padding:20px 24px;border:1px solid var(--st)}
 .ibt{font-size:14px;font-weight:700;color:var(--g);margin-bottom:8px}
 .ibd{font-size:13px;color:var(--g6);line-height:1.8}
+.guide h2{font-size:16px;font-weight:700;color:var(--g);margin:0 0 10px}
+.guide h2.nx{margin-top:24px}
+.guide h3{font-size:14px;font-weight:700;color:var(--g);margin:14px 0 4px}
+.guide p{font-size:13px;color:var(--g6);line-height:1.85;margin-bottom:10px}
+.guide p strong{color:var(--g)}
+.guide a{color:var(--gl)}
+.guide .tw{overflow-x:auto;margin:12px 0 14px}
+.guide table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+.guide th{background:var(--g);color:var(--w);font-weight:600;text-align:left;padding:10px 12px}
+.guide td{padding:10px 12px;border-bottom:1px solid var(--st);color:var(--g6)}
+.guide td:first-child{font-weight:700;color:var(--g)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .rv.vis{opacity:1;transform:none}
 .ctastrip{max-width:700px;margin:16px auto 0;background:var(--g);border-radius:14px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -255,9 +266,30 @@ footer{background:#06100E;padding:36px 5vw 28px}
         예) 5천만원, 월 0.7%, 60일<br>
         = 50,000,000 × 0.7% × 60 ÷ 30 = <strong>700,000원</strong><br>
         실수령액: <strong>49,300,000원</strong><br><br>
-        ※ 본 계산기는 참고용이며 실제 금리는 발행사 신용도·시황에 따라 다릅니다.<br>
-        ※ 정확한 금리는 전화 상담으로 무료 확인 가능합니다.
+        ※ 본 계산기는 예상 금액 확인용이며, 실제 할인율은 발행기업 신용도와 시황에 따라 달라집니다.<br>
+        ※ 정확한 실수령액은 발행회사 상호와 만기일을 알려 주시면 전화로 무료 안내해 드립니다.<br>
+        ※ 이자 외 별도 수수료는 없습니다.
       </div>
+    </div>
+
+    <div class="info-box guide rv">
+      <h2>전자어음할인 수수료 계산 방법</h2>
+      <p>할인료는 <strong>어음 금액 × 월 할인율 × (만기까지 남은 일수 ÷ 30)</strong>으로 계산합니다. 실수령액은 어음 금액에서 할인료를 뺀 금액입니다. 예를 들어 월 0.8% 기준으로 계산하면 다음과 같습니다.</p>
+      <div class="tw"><table>
+        <thead><tr><th>어음 금액</th><th>남은 기간</th><th>할인료</th><th>실수령액</th></tr></thead>
+        <tbody>
+          <tr><td>3,000만 원</td><td>60일</td><td>480,000원</td><td>29,520,000원</td></tr>
+          <tr><td>5,000만 원</td><td>60일</td><td>800,000원</td><td>49,200,000원</td></tr>
+          <tr><td>1억 원</td><td>60일</td><td>1,600,000원</td><td>98,400,000원</td></tr>
+        </tbody>
+      </table></div>
+ 
+      <h2 class="nx">자주 묻는 질문</h2>
+      <h3>할인율은 누가 정하나요?</h3>
+      <p>신청 기업이 아니라 어음을 발행한 기업의 신용도를 기준으로 정해집니다. 그래서 신청 기업의 신용조회 없이 진행됩니다.</p>
+      <h3>만기가 길수록 할인료가 늘어나나요?</h3>
+      <p>네. 할인료는 만기까지 남은 기간에 비례합니다. 만기가 가까울수록 할인료가 줄어듭니다.</p>
+      <p style="margin-top:16px">절차가 궁금하시면 <a href="/bill-discount/">전자어음할인 절차·수수료 안내</a>를, 발행회사별 가능 여부는 <a href="/possible/">전자어음 할인 가능 발행사 목록</a>을 확인하세요. 상담은 <a href="/">전자어음할인 전문 태성투자대부</a> 02-999-2325로 전화 주세요.</p>
     </div>
 
     <div class="ctastrip rv">
@@ -272,24 +304,6 @@ footer{background:#06100E;padding:36px 5vw 28px}
   </div>
 </div>
 
-
-<section style="max-width:860px;margin:40px auto;padding:0 20px;">
-<h2>전자어음할인 수수료 계산 방법</h2>
-<p>할인료는 <strong>어음 금액 × 월 할인율 × (만기까지 남은 일수 ÷ 30)</strong>으로 계산합니다. 실수령액은 어음 금액에서 할인료를 뺀 금액입니다. 예를 들어 월 0.8% 기준으로 계산하면 다음과 같습니다.</p>
-<table style="width:100%;border-collapse:collapse;margin:16px 0;">
-<tr><th style="border:1px solid #ddd;padding:10px;">어음 금액</th><th style="border:1px solid #ddd;padding:10px;">남은 기간</th><th style="border:1px solid #ddd;padding:10px;">할인료</th><th style="border:1px solid #ddd;padding:10px;">실수령액</th></tr>
-<tr><td style="border:1px solid #ddd;padding:10px;">3,000만 원</td><td style="border:1px solid #ddd;padding:10px;">60일</td><td style="border:1px solid #ddd;padding:10px;">480,000원</td><td style="border:1px solid #ddd;padding:10px;">29,520,000원</td></tr>
-<tr><td style="border:1px solid #ddd;padding:10px;">5,000만 원</td><td style="border:1px solid #ddd;padding:10px;">60일</td><td style="border:1px solid #ddd;padding:10px;">800,000원</td><td style="border:1px solid #ddd;padding:10px;">49,200,000원</td></tr>
-<tr><td style="border:1px solid #ddd;padding:10px;">1억 원</td><td style="border:1px solid #ddd;padding:10px;">60일</td><td style="border:1px solid #ddd;padding:10px;">1,600,000원</td><td style="border:1px solid #ddd;padding:10px;">98,400,000원</td></tr>
-</table>
-<p>실제 할인율은 발행기업 신용도와 시장 금리에 따라 달라집니다. 위 계산기는 예상 금액 확인용이며, 정확한 실수령액은 발행회사 상호와 만기일을 알려 주시면 전화로 바로 안내해 드립니다. 이자 외 별도 수수료는 없습니다.</p>
-<h2>자주 묻는 질문</h2>
-<h3>할인율은 누가 정하나요?</h3>
-<p>신청 기업이 아니라 어음을 발행한 기업의 신용도를 기준으로 정해집니다. 그래서 신청 기업의 신용조회 없이 진행됩니다.</p>
-<h3>만기가 길수록 할인료가 늘어나나요?</h3>
-<p>네. 할인료는 만기까지 남은 기간에 비례합니다. 만기가 가까울수록 할인료가 줄어듭니다.</p>
-<p style="margin-top:20px;">절차가 궁금하시면 <a href="/bill-discount/">전자어음할인 절차·수수료 안내</a>를, 발행회사별 가능 여부는 <a href="/possible/">전자어음 할인 가능 발행사 목록</a>을 확인하세요. 상담은 <a href="/">전자어음할인 전문 태성투자대부</a> 02-999-2325로 전화 주세요.</p>
-</section>
 <footer>
   <div class="ft-wrap">
     <div class="ft-legal">
