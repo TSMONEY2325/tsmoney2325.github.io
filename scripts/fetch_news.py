@@ -290,6 +290,20 @@ document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
         f.write(html)
     print(f"뉴스 페이지 생성 완료: {len(articles)}개 기사")
 
+def update_sitemap_lastmod():
+    """뉴스 갱신 시 sitemap.xml의 /news/ lastmod를 오늘 날짜로 갱신"""
+    if not os.path.exists('sitemap.xml'):
+        return
+    today = datetime.now(KST).strftime('%Y-%m-%d')
+    with open('sitemap.xml', encoding='utf-8') as f:
+        sitemap = f.read()
+    sitemap, n = re.subn(r'(<loc>https://tsmoney\.kr/news/</loc>\s*<lastmod>)[^<]+', r'\g<1>' + today, sitemap)
+    if n:
+        with open('sitemap.xml', 'w', encoding='utf-8') as f:
+            f.write(sitemap)
+        print(f"sitemap /news/ lastmod 갱신: {today}")
+
+
 def main():
     api_key = os.environ.get('ANTHROPIC_API_KEY')
     naver_id = os.environ.get('NAVER_CLIENT_ID')
@@ -327,6 +341,7 @@ def main():
 
     save_data(all_articles)
     generate_html(all_articles)
+    update_sitemap_lastmod()
     print("완료!")
 
 if __name__ == '__main__':
