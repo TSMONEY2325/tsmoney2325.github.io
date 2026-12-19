@@ -40,6 +40,32 @@ p,li{line-height:1.78}
 .notice{margin-top:30px;padding-top:18px;border-top:1px solid #e8edf3;color:#64748b;font-size:14px;line-height:1.7}
 @media (max-width:640px){h1{font-size:25px}.card{padding:20px}.table th{width:105px}}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-603736607"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-603736607');
+
+  /* 전화상담 전환 이벤트: 전화번호(tel:) 링크를 누르면 Google Ads 전화상담 전환을 전송 */
+  function gtag_report_conversion(url) {
+    var done = false;
+    var callback = function () {
+      if (done) return;
+      done = true;
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion', {
+      'send_to': 'AW-603736607/MZzDCKC2l4kZEJ-U8Z8C',
+      'event_callback': callback
+    });
+    setTimeout(callback, 1200);
+    return false;
+  }
+</script>
 </head>
 <body>
 <main class="wrap">
@@ -97,7 +123,7 @@ p,li{line-height:1.78}
 <nav class="links" aria-label="바로가기">
 <a class="btn" href="/bill-discount/">어음할인 총정리</a>
 <a class="btn" href="/calculator/">할인 수수료 계산기</a>
-<a class="btn primary" href="tel:02-999-2325">02-999-2325 상담하기</a>
+<a class="btn primary" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">02-999-2325 상담하기</a>
 </nav>
 <p class="notice">태성투자대부는 서울특별시 중구청에 정식 등록된 대부업체입니다(등록번호 2019-서울중구-0048). 이 페이지는 (주)사조대림의 공식 페이지가 아니며, 사조대림 발행 어음의 할인 상담을 안내하는 페이지입니다. 실제 할인율과 조건은 발행회사 신용도 및 금융시장 상황에 따라 달라질 수 있습니다.<br>작성·검수: 태성투자대부 대표 신현수 · 업데이트: 2026년 12월 13일</p>
 </section>

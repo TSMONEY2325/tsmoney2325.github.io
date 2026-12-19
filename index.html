@@ -277,6 +277,24 @@ footer{background:#06100E;padding:36px 5vw 28px}
   gtag('js', new Date());
 
   gtag('config', 'AW-603736607');
+
+  /* 전화상담 전환 이벤트: 전화번호(tel:) 링크를 누르면 Google Ads 전화상담 전환을 전송 */
+  function gtag_report_conversion(url) {
+    var done = false;
+    var callback = function () {
+      if (done) return;
+      done = true;
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion', {
+      'send_to': 'AW-603736607/MZzDCKC2l4kZEJ-U8Z8C',
+      'event_callback': callback
+    });
+    setTimeout(callback, 1200);
+    return false;
+  }
 </script>
 
   
@@ -333,7 +351,7 @@ footer{background:#06100E;padding:36px 5vw 28px}
     <li><a href="/news/">📰 전자어음 뉴스</a></li>
   </ul>
   <div class="nav-r">
-    <a class="nav-tel" href="tel:02-999-2325">02-999-2325</a>
+    <a class="nav-tel" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">02-999-2325</a>
     <button class="hbg" id="hbg" aria-label="메뉴"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -343,7 +361,7 @@ footer{background:#06100E;padding:36px 5vw 28px}
   <a href="/possible/">📋 할인 가능 목록</a>
   <a href="/corporate/">🏢 기업금융</a>
   <a href="/news/">📰 전자어음 뉴스</a>
-  <a class="m-tel" href="tel:02-999-2325">📞 02-999-2325</a>
+  <a class="m-tel" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">📞 02-999-2325</a>
 </div>
 
 <main>
@@ -361,7 +379,7 @@ footer{background:#06100E;padding:36px 5vw 28px}
       <span class="chip">전국 방문 가능</span>
     </div>
     <div class="hbtns">
-      <a class="btn-a" href="tel:02-999-2325">📞 전화 상담하기</a>
+      <a class="btn-a" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">📞 전화 상담하기</a>
     </div>
   </div>
 
@@ -414,7 +432,7 @@ footer{background:#06100E;padding:36px 5vw 28px}
     <hr class="pdiv">
     <div class="tblock">
       <div class="tlabel">전화 상담 (평일 09:00 – 18:00)</div>
-      <a class="tnum" href="tel:02-999-2325">02-999-2325</a>
+      <a class="tnum" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">02-999-2325</a>
       <div class="tsub">빠른 전화 상담으로 전문 상담원 즉시 응대</div>
     </div>
   </div>
@@ -515,10 +533,10 @@ footer{background:#06100E;padding:36px 5vw 28px}
   <div class="ctai">
     <h2 class="ctah">지금 바로<br><em>금리를 확인</em>해 보세요</h2>
     <p class="ctap">빠른 전화 상담으로 전문 상담원이 즉시 응대합니다.<br>문의에는 비용이 들지 않습니다.</p>
-    <a class="cta-tel" href="tel:02-999-2325">02-999-2325</a>
+    <a class="cta-tel" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">02-999-2325</a>
     <div class="cta-sub">평일 09:00 – 18:00 | FAX 02-6008-9169</div>
     <div class="ctabtns">
-      <a class="btn-a" href="tel:02-999-2325">📞 전화 상담하기</a>
+      <a class="btn-a" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">📞 전화 상담하기</a>
     </div>
   </div>
 </section>

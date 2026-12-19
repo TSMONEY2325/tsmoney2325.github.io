@@ -131,6 +131,32 @@ footer{background:#06100E;padding:36px 5vw 28px}
 .ft-nav a{font-size:13px;color:rgba(255,255,255,.65);text-decoration:none;transition:color .2s;white-space:nowrap}
 .ft-nav a:hover{color:var(--al)}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-603736607"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-603736607');
+
+  /* 전화상담 전환 이벤트: 전화번호(tel:) 링크를 누르면 Google Ads 전화상담 전환을 전송 */
+  function gtag_report_conversion(url) {
+    var done = false;
+    var callback = function () {
+      if (done) return;
+      done = true;
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion', {
+      'send_to': 'AW-603736607/MZzDCKC2l4kZEJ-U8Z8C',
+      'event_callback': callback
+    });
+    setTimeout(callback, 1200);
+    return false;
+  }
+</script>
 </head>
 <body>
 <nav id="nav">
@@ -143,7 +169,7 @@ footer{background:#06100E;padding:36px 5vw 28px}
     <li><a href="/news/">📰 전자어음 뉴스</a></li>
   </ul>
   <div class="nav-r">
-    <a class="nav-tel" href="tel:02-999-2325">02-999-2325</a>
+    <a class="nav-tel" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">02-999-2325</a>
     <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -153,7 +179,7 @@ footer{background:#06100E;padding:36px 5vw 28px}
   <a href="/possible/">📋 할인 가능 목록</a>
   <a href="/corporate/">🏢 기업금융</a>
   <a href="/news/">📰 전자어음 뉴스</a>
-  <a class="m-tel" href="tel:02-999-2325">📞 02-999-2325</a>
+  <a class="m-tel" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">📞 02-999-2325</a>
 </div>
 
 <div class="pw">
@@ -1803,7 +1829,7 @@ footer{background:#06100E;padding:36px 5vw 28px}
       </div>
       <div class="cta2 rv">
         <div><strong>목록에 없는 기업도 바로 조회 가능합니다</strong><span>발행사 사업자번호와 어음 정보를 알려주시면 즉시 금리를 안내해 드립니다</span></div>
-        <div class="cta2-btns"><a class="btn-a" href="tel:02-999-2325">📞 02-999-2325</a></div>
+        <div class="cta2-btns"><a class="btn-a" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">📞 02-999-2325</a></div>
       </div>
     </div>
   </div>

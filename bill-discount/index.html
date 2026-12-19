@@ -145,6 +145,32 @@ footer{background:#06100E;padding:36px 5vw 28px}
 .note{font-size:12px;color:var(--g4);line-height:1.8;margin-top:26px}
 @media(max-width:720px){.art{padding:28px 20px;border-radius:14px}.rel{grid-template-columns:1fr}}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-603736607"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-603736607');
+
+  /* 전화상담 전환 이벤트: 전화번호(tel:) 링크를 누르면 Google Ads 전화상담 전환을 전송 */
+  function gtag_report_conversion(url) {
+    var done = false;
+    var callback = function () {
+      if (done) return;
+      done = true;
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion', {
+      'send_to': 'AW-603736607/MZzDCKC2l4kZEJ-U8Z8C',
+      'event_callback': callback
+    });
+    setTimeout(callback, 1200);
+    return false;
+  }
+</script>
 </head>
 <body>
 <nav id="nav">
@@ -157,7 +183,7 @@ footer{background:#06100E;padding:36px 5vw 28px}
     <li><a href="/news/">📰 전자어음 뉴스</a></li>
   </ul>
   <div class="nav-r">
-    <a class="nav-tel" href="tel:02-999-2325">02-999-2325</a>
+    <a class="nav-tel" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">02-999-2325</a>
     <button class="hbg" id="hbg" aria-label="메뉴"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -167,7 +193,7 @@ footer{background:#06100E;padding:36px 5vw 28px}
   <a href="/possible/">📋 할인 가능 목록</a>
   <a href="/corporate/">🏢 기업금융</a>
   <a href="/news/">📰 전자어음 뉴스</a>
-  <a class="m-tel" href="tel:02-999-2325">📞 02-999-2325</a>
+  <a class="m-tel" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">📞 02-999-2325</a>
 </div>
 
 <div class="pw">
@@ -178,7 +204,7 @@ footer{background:#06100E;padding:36px 5vw 28px}
       <p>전자어음할인의 정의부터 할인료 계산, 신청 절차, 안전하게 진행하는 방법까지<br>명동 어음시장의 모든 것을 알기 쉽게 정리했습니다.</p>
     </div>
     <div class="ph-btns">
-      <a class="btn-a" href="tel:02-999-2325">📞 02-999-2325 상담하기</a>
+      <a class="btn-a" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">📞 02-999-2325 상담하기</a>
     </div>
   </div>
   <main>
@@ -295,9 +321,9 @@ footer{background:#06100E;padding:36px 5vw 28px}
     <div class="ctai">
       <h2 class="ctah">전자어음할인, <em>전화 한 통</em>이면 됩니다</h2>
       <p class="ctap">어음 정보만 알려주시면 30분 이내에 할인율을 안내해 드립니다.</p>
-      <a class="cta-tel" href="tel:02-999-2325">02-999-2325</a>
+      <a class="cta-tel" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">02-999-2325</a>
       <div class="ctas">평일 09:00 – 18:00</div>
-      <div class="ctabtns"><a class="btn-a" href="tel:02-999-2325">📞 전화 상담하기</a></div>
+      <div class="ctabtns"><a class="btn-a" href="tel:02-999-2325" onclick="return gtag_report_conversion('tel:02-999-2325');">📞 전화 상담하기</a></div>
     </div>
   </section>
   </main>
